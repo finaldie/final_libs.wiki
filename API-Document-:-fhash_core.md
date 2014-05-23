@@ -50,7 +50,13 @@ typedef struct fhash_profile_data {
 #define FHASH_PROF_VERBOSE      0x1
 ```
 # APIs
+## Declaration
+* All the fhash APIs are not `thread-safe`
+
 ## fhash_create
+```c
+fhash*     fhash_create(uint32_t init_size, fhash_opt opt, uint32_t flags);
+```
 * description: create a fhash table
 * param: `init_size` The hash table index size, if it's 0, the default value 10 will be used
 * param: `opt`       The operation structure which contain hash algorithm and comparison call back functions
@@ -58,10 +64,7 @@ typedef struct fhash_profile_data {
    * `FHASH_MASK_NONE`: the default value, no feature enabled
    * `FHASH_MASK_AUTO_REHASH`: enable auto-rehash feature (this is recommended)
 * return: fhash table pointer
-```c
-fhash*     fhash_create(uint32_t init_size, fhash_opt opt, uint32_t flags);
-```
-### Example
+* Example
 ```c
 // return 0: key1 is same as key2
 // return non-zero: key1 is different with key2
