@@ -6,6 +6,6 @@ Welcome to join the flibs group, the flibs is a common libraries for speed up to
 * Support both clang and gcc
 
 # Supported Platform
-[x] - Linux
-[ ] - Mac
-[ ] - Other
+- [x] Linux
+- [ ] Mac
+- [ ] Other
