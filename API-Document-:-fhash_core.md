@@ -55,36 +55,130 @@ typedef struct fhash_profile_data {
 
 ## fhash_create
 ```c
-fhash*     fhash_create(uint32_t init_size, fhash_opt opt, uint32_t flags);
+fhash* fhash_create(uint32_t init_size, fhash_opt opt, uint32_t flags)
 ```
-* description: create a fhash table
-* param: `init_size` The hash table index size, if it's 0, the default value 10 will be used
-* param: `opt`       The operation structure which contain hash algorithm and comparison call back functions
-* param: `flags`     
-   * `FHASH_MASK_NONE`: the default value, no feature enabled
-   * `FHASH_MASK_AUTO_REHASH`: enable auto-rehash feature (this is recommended)
-* return: fhash table pointer
-* Example
+* brief: create a fhash table
+* param: `init_size`  The hash table index size, if it's 0, the default value 10 will be used
+* param: `opt`  The operation structure which contain hash algorithm and comparison call back functions
+* param: `flags`
+   *  FHASH_MASK_NONE: the default value, no feature enabled
+   *  FHASH_MASK_AUTO_REHASH: enable auto-rehash (recommended)
+* return:  fhash table pointer
+
+## fhash_delete
 ```c
-// return 0: key1 is same as key2
-// return non-zero: key1 is different with key2
-int hash_core_compare(const void* key1, key_sz_t key_sz1,
-                      const void* key2, key_sz_t key_sz2)
-{
-    if (key_sz1 != key_sz2) {
-        return 1;
-    }
-
-    return memcmp(key1, key2, key_sz1);
-}
-
-int main(int argc, char** argv)
-{
-    fhash_opt opt;
-    opt.hash_alg = NULL;
-    opt.compare = hash_core_compare;
-    fhash* phash = fhash_create(0, opt, FHASH_MASK_NONE);
-    fhash_delete(phash);
-    return 0;
-}
+void fhash_delete(fhash *table)
 ```
+* brief: destroy a fhash table
+* param: `table`  pointer of fhash table
+* return:  void
+
+## fhash_set
+```c
+void fhash_set(fhash *table, const void *key, key_sz_t key_sz, const void *value, value_sz_t value_sz)
+```
+* brief: add or set a key-value pair into fhash table
+* param: `table`  pointer of fhash table
+* param: `key`  key
+* param: `key_sz`  key size
+* param: `value`  value
+* param: `value_sz`  value size
+* return:  void
+
+## fhash_get
+```c
+void* fhash_get(fhash *table, const void *key, key_sz_t key_sz, value_sz_t *value_sz)
+```
+* brief: get the value of the key
+* param: `table`  pointer of fhash table
+* param: `key`  key
+* param: `key_sz`  key size
+* param: `value_sz`  a output variable, which is used for storing the value's size if value_sz is not NULL
+* return:  return value's pointer
+
+## fhash_del
+```c
+void fhash_del(fhash *table, const void *key, key_sz_t key_sz)
+```
+* brief: delete a key-value pair from the fhash table
+* param: `table`  pointer of fhash table
+* param: `key`  key
+* param: `key_sz`  key size
+* return:  void
+
+## fhash_fetch_and_del
+```c
+void* fhash_fetch_and_del(fhash *table, const void *key, key_sz_t key_sz, void *value, value_sz_t value_sz)
+```
+* brief: fetch the key's value then delete it from fhash table
+* param: `table`  pointer of fhash table
+* param: `key`  key
+* param: `key_sz`  key size
+* param: `value`  value
+* param: `value_sz`  value size
+* return:
+   *  key's value if the key is exist
+   *  NULL if the key is non-exist
+
+## fhash_iter_new
+```c
+fhash_iter fhash_iter_new(fhash *table)
+```
+* brief: create a iterator of the fhash table
+* param: `table`  pointer of fhash table
+* return:  a iterator of this table
+
+## fhash_iter_release
+```c
+void fhash_iter_release(fhash_iter *iter)
+```
+* brief: release a iterator of the fhash table
+* param: `iter`  a pointer of iterator
+* return:  void
+* note:  user must call this api if the iteration operation is done
+
+## fhash_next
+```c
+void* fhash_next(fhash_iter *iter)
+```
+* brief: get the next element
+* param: `iter`  pointer of the iterator
+* return:
+   *  the next element
+   *  NULL if reach the end
+
+## fhash_foreach
+```c
+void fhash_foreach(fhash *table, fhash_each_cb cb, void *ud)
+```
+* brief: another iteration way
+* param: `table`  pointer of fhash table
+* param: `cb`  the callback function of the iteration
+* param: `ud`  user private data, it will be passed to the callback function
+* return:  void
+
+## fhash_rehash
+```c
+int fhash_rehash(fhash *table, uint32_t new_size)
+```
+* brief: do the re-hash operation
+* param: `table`  pointer of fhash table
+* param: `new_size`  the new index size for this rehash operation
+* return:
+   *  0: if operation is successful
+   *  1: if the operation is failed
+* note: generally, the rehash will fail if:
+   1.  there are still some iteration operations ongoing
+   1.  the index size has already reach to UINT32_MAX
+   1.  the new_size parameter is equal to current index size
+
+## fhash_profile
+```c
+void fhash_profile(fhash *table, int flags, fhash_profile_data *data)
+```
+* brief: profile the hash table, fill the profiling data to the
+* param: `table`  pointer of fhash table
+* param: `flags`
+   *  FHASH_PROF_SILENT: won't print to stdout, only fill data
+   *  FHASH_PROF_VERBOSE: will print more detail to stdout
+* return:  void
