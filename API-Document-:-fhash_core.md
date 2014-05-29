@@ -182,3 +182,96 @@ void fhash_profile(fhash *table, int flags, fhash_profile_data *data)
    *  FHASH_PROF_SILENT: won't print to stdout, only fill data
    *  FHASH_PROF_VERBOSE: will print more detail to stdout
 * return:  void
+
+# Examples
+## get/set/delete key-value pair
+```c
+// return 0: key1 is same as key2
+// return non-zero: key1 is different with key2
+int hash_core_compare(const void* key1, key_sz_t key_sz1,
+                      const void* key2, key_sz_t key_sz2)
+{
+    if (key_sz1 != key_sz2) {
+        return 1;
+    }
+
+    return memcmp(key1, key2, key_sz1);
+}
+
+int main(int argc, char** argv)
+{
+    fhash_opt opt;
+    opt.hash_alg = NULL;
+    opt.compare = hash_core_compare;
+    fhash* phash = fhash_create(0, opt, FHASH_MASK_AUTO_REHASH);
+
+    char key[] = "test_key";
+    char value[] = "test_value";
+    fhash_set(phash, key, strlen(key), value, strlen(value));
+
+    value_sz_t ret_value_sz = 0;
+    char* ret_value = (char*)fhash_get(phash, key, strlen(key),
+                                           &ret_value_sz);
+
+    //
+    //  char data[1024];
+    //  memset(data, 0, 1024);
+    //  char* ret_value1 = fhash_fetch_and_del(phash, key, strlen(key),
+    //                                         data, 1024);
+    fhash_del(phash, key, strlen(key));
+
+    fhash_delete(phash);
+
+    return 0;
+}
+```
+
+## Iteration
+```c
+int main(int argc, char** argv)
+{
+    fhash_opt opt;
+    opt.hash_alg = NULL;
+    opt.compare = hash_core_compare;
+    fhash* phash = fhash_create(0, opt, FHASH_MASK_AUTO_REHASH);
+
+    // set some key-value pairs
+    // ...
+
+    fhash_iter iter = fhash_iter_new(phash);
+    char* data = NULL;
+
+    while ((data = (char*)fhash_next(&iter))) {
+        printf("%s\n", data);
+    }
+
+    fhash_iter_release(&iter);
+    fhash_delete(phash);
+
+    return 0;
+}
+```
+
+## Rehash
+```c
+int main(int argc, char** argv)
+{
+    fhash_opt opt;
+    opt.hash_alg = NULL;
+    opt.compare = hash_core_compare;
+    fhash* phash = fhash_create(1, opt, FHASH_MASK_AUTO_REHASH);
+
+    // set some key-value pairs
+    // ...
+
+    int ret = fhash_rehash(phash, 1000);
+    if (ret) {
+        printf("rehash failed\n");
+    } else {
+        printf("rehash successful\n");
+    }
+
+    fhash_delete(phash);
+    return 0;
+}
+```
