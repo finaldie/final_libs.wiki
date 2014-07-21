@@ -1,3 +1,9 @@
+# Macros
+```c
+#define FMBUF_SEEK_LEFT  0 // move the target(header/tailer) to the left
+#define FMBUF_SEEK_RIGHT 1 // move the target(header/tailer) to the right
+```
+
 # APIs
 # Description
 fmbuf can be used as `ring-buffer` or `array`, and:
