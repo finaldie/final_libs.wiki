@@ -1,3 +1,8 @@
+# APIs
+# Description
+fmbuf can be used as `ring-buffer` or `array`, and:
+* it's lock-free when there is only one producer(thread A) and one consumer(thread B) and the fmbuf as a ring-buffer
+
 ## fmbuf_create
 ```c
 fmbuf* fmbuf_create(size_t size)
