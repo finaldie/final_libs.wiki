@@ -1,88 +1,111 @@
 # APIs
-## log_create
+## flog_create
 ```c
-log_file_t* log_create(const char *filename)
+flog_file_t* flog_create(const char *filename, flog_mode_t mode)
 ```
 * brief: Create Logger.
-* param: `filename`  None
+* param: `filename`  log filename
+* param: `mode`  sync or async mode
 * return:  a pointer of log_file structure
 
-## log_destroy
+## flog_destroy
 ```c
-void log_destroy(log_file_t *logger)
+void flog_destroy(flog_file_t *logger)
 ```
 * brief: Destroy Logger.
 * param: `logger`  which will be destroy
 * return:  void
 
-## log_file_write
+## flog_write
 ```c
-size_t log_file_write(log_file_t *, const char *file_sig, size_t sig_len, const char *log, size_t len)
+size_t flog_write(flog_file_t *, const char *log, size_t len)
 ```
 * brief: Write log.
-* param: `file_sig`  the signature of log message
-* param: `sig_len`  length of signature
 * param: `log`  log message
 * param: `len`  length of message
 * return:
    *  0: success
    *  1: failed
 
-## log_file_write_f
+## flog_writef
 ```c
-void log_file_write_f(log_file_t *, const char *file_sig, size_t sig_len, const char *fmt,...)
+void flog_writef(flog_file_t *, const char *fmt,...)
 ```
 * brief: Write log with format.
-* param: `file_sig`  the signature of log message
-* param: `sig_len`  length of signature
 * param: `fmt`  format string
 * param: `...`  dynamic args for format
 * return:  void
 
-## log_set_mode
+## flog_vwritef
 ```c
-LOG_MODE log_set_mode(LOG_MODE mode)
+void flog_vwritef(flog_file_t *, const char *fmt, va_list ap)
 ```
-* brief: Set log mode.
-* param: `mode`
-   *  LOG_SYNC_MODE: set synchronization mode
-   *  LOG_ASYNC_MODE: set asynchronization mode
-* return:  mode before setting
+* brief: Write log with format by a va_list.
+* param: `fmt`  format string
+* param: `ap`  dynamic arg list using by the fmt
+* return:  actual writen size
 
-## log_set_roll_size
+## flog_set_cookie
 ```c
-void log_set_roll_size(size_t size)
+void flog_set_cookie(const char *fmt,...)
+```
+* brief: Set log cookie, user set up once, then every log will include this cookie string.
+* note:  Cookie string is per-thread, and the max length of cookie is 256 bytes
+* param: `fmt`  string format
+* return:  void
+
+## flog_vset_cookie
+```c
+void flog_vset_cookie(const char *fmt, va_list ap)
+```
+* brief: Set log cookie, user set up once, then every log will include this cookie string.
+* note:  Cookie string is per-thread, and the max length of cookie is 256 bytes
+* param: `fmt`  string format
+* param: `ap`  dynamic arg list using by fmt
+* return:  void
+
+## flog_clear_cookie
+```c
+void flog_clear_cookie()
+```
+* brief: Clear the cookie string.
+* note:  Clear action only impact the current thread cookie data
+* return:  void
+
+## flog_set_roll_size
+```c
+void flog_set_roll_size(size_t size)
 ```
 * brief: Set file roll size, when greater than the given size, log system will roll a new file to continue writing messages, default value is 2G.
 * param: `size`  set max size for rolling
 * return:  void
 
-## log_set_flush_interval
+## flog_set_flush_interval
 ```c
-void log_set_flush_interval(size_t sec)
+void flog_set_flush_interval(time_t sec)
 ```
-* brief: Set max flush interval, unit msec.
+* brief: Set max flush interval, unit second.
 * param: `sec`  after given time, it will force to flush, default value is 0
 * return:  void
 
-## log_set_buffer_size
+## flog_set_buffer_size
 ```c
-void log_set_buffer_size(size_t size)
+void flog_set_buffer_size(size_t size)
 ```
 * brief: Set buffer size for per user thread, should set before async writing The default buffer size per thread is 10M, call this interface if you want to change it.
 * param: `size`  buffer size per thread
 * return:  void
 
-## log_get_buffer_size
+## flog_get_buffer_size
 ```c
-size_t log_get_buffer_size()
+size_t flog_get_buffer_size()
 ```
 * brief: Get buffer size of per user thread.
 * return:  buffer size
 
-## log_register_event_callback
+## flog_register_event_callback
 ```c
-void log_register_event_callback(plog_event_func pfunc)
+void flog_register_event_callback(flog_event_func pfunc)
 ```
 * brief: Register a callback function for notifying user some important status.
 * param: `pfunc`  user callback function
