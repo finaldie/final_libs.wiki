@@ -20,17 +20,6 @@ fmbuf* fmbuf_create(size_t size)
    *  NULL if create failure when there is no available memory
 * note:  if the size is `0`, it will create a empty fmbuf with size is 0
 
-## fmbuf_create1
-```c
-fmbuf* fmbuf_create1(size_t size, int ch)
-```
-* brief: create a fmbuf, and the buffer will be populated by 'ch'
-* param: `size`  the buffer size user want to create
-* return:
-   *  the pointer of fmbuf
-   *  NULL if create failure when there is no available memory
-* note:  if the size is `0`, it will create a empty fmbuf with size is 0
-
 ## fmbuf_delete
 ```c
 void fmbuf_delete(fmbuf *mbuf)
@@ -161,10 +150,10 @@ void fmbuf_head_seek(fmbuf *mbuf, size_t offset, int direction)
 ```
 * brief: Move the header pointer of the mbuf.
 * param: `mbuf`  pointer of fmbuf
-* param: `bytes`  the distance of user want to move,
+* param: `offset`  the distance of user want to move,
 * param: `direction`
-   *  FMBUF_SEEK_LEFT: move left the header
-   *  FMBUF_SEEK_RIGHT: move right the header
+   *  FMBUF_SEEK_LEFT: move left to the header
+   *  FMBUF_SEEK_RIGHT: move right to the header
 * return:  void
 
 ## fmbuf_tail_seek
@@ -175,8 +164,8 @@ void fmbuf_tail_seek(fmbuf *mbuf, size_t offset, int direction)
 * param: `mbuf`  pointer of fmbuf
 * param: `offset`  the distance of user want to move,
 * param: `direction`
-   *  FMBUF_SEEK_LEFT: move left the tailer
-   *  FMBUF_SEEK_RIGHT: move right the tailer
+   *  FMBUF_SEEK_LEFT: move left to the tailer
+   *  FMBUF_SEEK_RIGHT: move right to the tailer
 * return:  void
 
 ## fmbuf_rewind
