@@ -1,7 +1,7 @@
 # Latest Release
 | Branch | Lastest Stable Tag |  Released  | Description                             |
 ---------|--------------------|------------|-----------------------------------------|
-|  0.8   | 0.8.10             | 2016-01-15 | Fully 32 & 64 bit support               |
+|  0.8   | 0.8.11             | 2016-01-18 | Fully 32 & 64 bit support               |
 
 # Documents
 [Introduction](https://github.com/finaldie/final_libs/wiki/Introduction)<br>
