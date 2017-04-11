@@ -1,3 +1,7 @@
+# Macros
+* `FLOG_F_ASYNC`: Enable asynchronization logging.
+* `FLOG_F_DEBUG`: Enable debugging, add more debugging content into logs.
+
 # APIs
 ## flog_create
 ```c
