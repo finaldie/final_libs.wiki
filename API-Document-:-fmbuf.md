@@ -192,3 +192,11 @@ size_t fmbuf_tail_free(fmbuf *mbuf)
 * brief: return the how many free space after the tailer pointer
 * param: `mbuf`  pointer of fmbuf
 * return:  void
+
+## fmbuf_empty
+```c
+bool fmbuf_empty(fmbuf *mbuf)
+```
+* brief: return the mbuf is empty or not
+* param: `mbuf`  pointer of fmbuf
+* return:  True/False
