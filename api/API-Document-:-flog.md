@@ -1,11 +1,11 @@
 # APIs
 ## flog_create
 ```c
-flog_file_t* flog_create(const char *filename, flog_mode_t mode)
+flog_file_t* flog_create(const char *filename, int flags)
 ```
 * brief: Create Logger.
 * param: `filename`  log filename
-* param: `mode`  sync or async mode
+* param: `flags`  FLOG_F_ASYNC, FLOG_F_DEBUG
 * return:  a pointer of log_file structure
 
 ## flog_destroy
